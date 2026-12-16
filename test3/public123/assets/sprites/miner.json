@@ -1,0 +1,299 @@
+{
+  "frames": {
+    "miner_swing_00": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 130,
+      "lamp": {
+        "x": 31.5,
+        "y": 21
+      },
+      "look": 0
+    },
+    "miner_swing_01": {
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 100,
+      "lamp": {
+        "x": 29.5,
+        "y": 21
+      },
+      "look": 0
+    },
+    "miner_swing_02": {
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 100,
+      "lamp": {
+        "x": 29.5,
+        "y": 21
+      },
+      "look": -1
+    },
+    "miner_swing_03": {
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 190,
+      "lamp": {
+        "x": 28.5,
+        "y": 21
+      },
+      "look": -1
+    },
+    "miner_swing_04": {
+      "frame": {
+        "x": 274,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 45,
+      "lamp": {
+        "x": 31.5,
+        "y": 21
+      },
+      "look": 0
+    },
+    "miner_swing_05": {
+      "frame": {
+        "x": 342,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 45,
+      "lamp": {
+        "x": 32.5,
+        "y": 23
+      },
+      "look": 1
+    },
+    "miner_swing_06": {
+      "frame": {
+        "x": 410,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 150,
+      "lamp": {
+        "x": 36.5,
+        "y": 24
+      },
+      "look": 1
+    },
+    "miner_swing_07": {
+      "frame": {
+        "x": 478,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 90,
+      "lamp": {
+        "x": 35.5,
+        "y": 24
+      },
+      "look": 1
+    },
+    "miner_swing_08": {
+      "frame": {
+        "x": 546,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 90,
+      "lamp": {
+        "x": 32.5,
+        "y": 22
+      },
+      "look": 0
+    },
+    "miner_swing_09": {
+      "frame": {
+        "x": 614,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 90,
+      "lamp": {
+        "x": 31.5,
+        "y": 21
+      },
+      "look": 0
+    }
+  },
+  "animations": {
+    "swing": [
+      "miner_swing_00",
+      "miner_swing_01",
+      "miner_swing_02",
+      "miner_swing_03",
+      "miner_swing_04",
+      "miner_swing_05",
+      "miner_swing_06",
+      "miner_swing_07",
+      "miner_swing_08",
+      "miner_swing_09"
+    ]
+  },
+  "meta": {
+    "app": "tools/gen-sprites.mjs",
+    "image": "miner.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 680,
+      "h": 68
+    },
+    "scale": 1,
+    "pivot": {
+      "x": 24,
+      "y": 61
+    },
+    "events": {
+      "impact": 6
+    },
+    "impactTip": {
+      "x": 56,
+      "y": 51
+    }
+  }
+}

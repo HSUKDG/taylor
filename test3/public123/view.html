@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개별 화면</title>
+  <!-- 개별 화면: 애니메이션·효과 하나만 따로 재생. 왼쪽 목록, 가운데 화면, 오른쪽 소스·에셋 설명 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    body { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+    /* 오른쪽 패널 폭은 --info-w (가운데 손잡이를 끌어서 바꿈, js/gallery/view.js) */
+    .view { --info-w: 26em; display: grid; grid-template-columns: 13em minmax(0, 1fr) 8px var(--info-w); min-height: 0; }
+    nav, #info { overflow-y: auto; padding: .8em 1em; background: #0d0b12; }
+    nav { border-right: 1px solid #2a2230; }
+    #split { cursor: col-resize; background: #1a1620; border-left: 1px solid #2a2230; touch-action: none; }
+    #split:hover, #split:focus-visible, #split.drag { background: #5a4a3a; outline: none; }
+    body.resizing { cursor: col-resize; user-select: none; }
+    body.resizing #stage { pointer-events: none; }
+    nav h3 { margin: 1em 0 .3em; font-size: .85em; color: #9a9080; }
+    nav a { display: block; padding: .2em .5em; color: #c8bca8; text-decoration: none; border-radius: 3px; }
+    nav a:hover { background: #2a2230; }
+    nav a[aria-current="page"] { background: #4a3a20; color: #ffe8b0; }
+    .center { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+    #stage { min-width: 0; min-height: 0; display: grid; place-items: center; place-content: center; overflow: hidden; } /* place-content: 칸이 캔버스 크기로 줄어 이름표가 캔버스 위에 붙음 */
+    #stage canvas { display: block; image-rendering: pixelated; grid-area: 1 / 1; }
+    /* 화면 위 좌우 이름표 (비교 화면에서 왼쪽·오른쪽이 무엇인지) */
+    .side-labels { grid-area: 1 / 1; align-self: start; justify-self: center; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; pointer-events: none; }
+    .side-labels span { margin: .5em; padding: .15em .6em; justify-self: center; background: #07060acc; border: 1px solid #3a3040; color: #f0d890; font-size: .9em; }
+    /* 지금 켜진 효과 칩 */
+    #fxon { margin: .5em 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35em; align-items: center; }
+    #fxon .fx-title { color: #8a8070; }
+    #fxon a { padding: .1em .55em; border: 1px solid #5a4a3a; background: #2a2230; color: #f0d890; text-decoration: none; font-size: .9em; }
+    #fxon a.main { background: #4a3a20; border-color: #c8a050; color: #ffe8b0; }
+    #fxon a small { color: #b8a080; }
+    .controls { padding: .5em 1em .8em; text-align: center; }
+    .controls button[aria-pressed="true"] { background: #4a3a20; border-color: #c8a050; color: #ffe8b0; }
+    #caption { margin: .4em 0 0; color: #d8ccb4; }
+    #status { margin: .2em 0 0; color: #8a8070; min-height: 1.4em; }
+    #info h2 { margin: 0 0 .3em; font-size: 1.3em; color: #f0d890; }
+    #info h3 { margin: 1.2em 0 .4em; font-size: .9em; color: #9a9080; }
+    #info p { margin: .3em 0; }
+    .frames { display: flex; flex-wrap: wrap; gap: .5em; }
+    .frames figure { margin: 0; text-align: center; font-size: .8em; color: #8a8070; }
+    .frames canvas { display: block; max-width: 100%; image-rendering: pixelated; background: repeating-conic-gradient(#1a1620 0 25%, #221d29 0 50%) 0 0 / 16px 16px; }
+    .frames figure.mark figcaption { color: #ffb050; }
+    pre { margin: 0; padding: .7em; background: #07060a; border: 1px solid #2a2230; overflow-x: auto; font-size: .85em; line-height: 1.45; color: #d8ccb4; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← 목록</a>
+    <h1 id="title">개별 화면</h1>
+    <span id="sub"></span>
+    <a href="./" class="right">조합 장면 →</a>
+  </header>
+  <div class="view">
+    <!-- 모든 항목 목록 (js/gallery/view.js가 채움) -->
+    <nav id="nav" aria-label="애니메이션·효과 목록"></nav>
+    <section class="center">
+      <!-- PixiJS 캔버스 자리 -->
+      <div id="stage"></div>
+      <div class="controls">
+        <button id="replay" type="button">[R] 다시 재생</button>
+        <button id="pause" type="button" aria-pressed="false">[Space] 일시정지</button>
+        <span id="speeds"></span>
+        <p id="fxon" aria-label="켜진 효과"></p>
+        <p id="caption"></p>
+        <p id="status"></p>
+      </div>
+    </section>
+    <!-- 오른쪽 패널 폭 조절 손잡이: 끌기, 더블클릭(넓게 ↔ 기본), 좌우 화살표 키 -->
+    <div id="split" role="separator" aria-orientation="vertical" aria-label="오른쪽 패널 폭" tabindex="0" title="끌어서 폭 조절 · 더블클릭: 넓게 / 기본"></div>
+    <!-- 설명·모듈 파일·에셋 프레임·데모 코드·모듈 원본 -->
+    <aside id="info"></aside>
+  </div>
+  <pre id="err" hidden></pre>
+  <script>
+    // 시작 중 에러도 화면에 보여 줌
+    const showError = (msg) => { const el = document.getElementById('err'); el.hidden = false; el.textContent = '에러: ' + msg; };
+    addEventListener('error', (e) => showError(e.message || String(e.error)));
+    addEventListener('unhandledrejection', (e) => showError(e.reason?.message ?? String(e.reason)));
+  </script>
+  <script type="module" src="js/gallery/view.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* 세 화면(목록 index.html, 개별 화면 view.html, 조합 장면 scene.html)이 같이 쓰는 기본 스타일 */
+/* 글씨 크기는 창 크기에 맞춰 커짐 (clamp: 최소, 창 너비·높이 비율 중 작은 값, 최대) */
+html, body { margin: 0; background: #07060a; color: #b8ae9e; font: clamp(14px, min(0.8vw, 1.55vh), 22px)/1.45 ui-monospace, Consolas, monospace; }
+a { color: #f0c870; }
+button { font: inherit; color: #f0d890; background: #2a2230; border: 1px solid #5a4a3a; padding: .3em .7em; cursor: pointer; }
+button:hover { background: #3a3040; }
+button:focus-visible, a:focus-visible { outline: 2px solid #f0d890; outline-offset: 2px; }
+header { display: flex; align-items: baseline; gap: 1em; padding: .6em 1em; border-bottom: 1px solid #2a2230; background: #0d0b12; }
+header h1 { margin: 0; font-size: 1.3em; color: #f0d890; }
+header #sub { color: #8a8070; }
+header .right { margin-left: auto; }
+code { color: #f0d890; }
+#err { position: fixed; top: 16px; left: 16px; right: 16px; margin: 0; color: #ff8a7a; font-size: 18px; white-space: pre-wrap; background: #07060aee; }

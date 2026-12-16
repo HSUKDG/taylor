@@ -1,0 +1,22 @@
+{
+  "name": "mine-fx-modules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Miner loop split into standalone PixiJS animation and effect modules, each with its own view page",
+  "scripts": {
+    "vendor": "node tools/copy-vendor.mjs",
+    "sprites": "node tools/gen-sprites.mjs",
+    "sounds": "node tools/gen-sounds.mjs",
+    "build": "npm run vendor && npm run sprites && npm run sounds",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pixi.js": "^8.23.0",
+    "serve-index": "^1.9.2"
+  }
+}

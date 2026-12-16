@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miner Loop — 애니메이션·효과 목록</title>
+  <!-- 목록 화면: 모든 애니메이션·효과를 묶음별 카드로 보여 주고 개별 화면으로 연결. 아래에 스프라이트 시트 원본 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    main { max-width: 90em; margin: 0 auto; padding: 1em 1.5em 3em; }
+    .lead { color: #d8ccb4; }
+    h2 { margin: 1.6em 0 .6em; font-size: 1.1em; color: #f0d890; border-bottom: 1px solid #2a2230; padding-bottom: .3em; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17em, 1fr)); gap: .7em; }
+    .card { display: block; padding: .7em .9em; background: #120f18; border: 1px solid #2a2230; text-decoration: none; color: #b8ae9e; }
+    .card:hover { border-color: #c8a050; background: #1a1520; }
+    .card b { display: block; color: #ffe8b0; font-size: 1.05em; }
+    .card .id { color: #8a8070; font-size: .85em; }
+    .card p { margin: .4em 0 0; font-size: .9em; }
+    .card .file { margin-top: .4em; color: #9a8a6a; font-size: .8em; }
+    .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(22em, 1fr)); gap: 1em; }
+    .sheets figure { margin: 0; padding: .7em; background: #120f18; border: 1px solid #2a2230; }
+    .sheets img { display: block; max-width: 100%; image-rendering: pixelated; background: repeating-conic-gradient(#1a1620 0 25%, #221d29 0 50%) 0 0 / 16px 16px; }
+    .sheets figcaption { margin-top: .4em; font-size: .9em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Miner Loop — 애니메이션·효과 목록</h1>
+    <a href="./" class="right">조합 장면 (효과 모두 OFF로 시작) →</a>
+  </header>
+  <main>
+    <p class="lead">애니메이션과 효과를 하나씩 따로 보는 목록. 카드를 누르면 그것만 재생하는 개별 화면이 열린다.
+      개별 화면에는 모듈 파일, 쓰는 에셋 프레임, 사용 예 코드가 함께 나온다. 필요한 효과는 그 모듈 파일만 가져다 쓴다.</p>
+    <!-- 묶음별 카드 (js/gallery/home.js가 catalog.js를 읽어 채움) -->
+    <div id="list"></div>
+
+    <h2>스프라이트 시트 원본 (assets/sprites)</h2>
+    <div class="sheets">
+      <figure><img src="assets/sprites/miner.png" alt="광부 시트" style="width: 100%"><figcaption><code>miner.png</code> · swing 10프레임 · <a href="assets/sprites/miner.json" target="_blank">json</a></figcaption></figure>
+      <figure><img src="assets/sprites/rock.png" alt="돌 시트" style="width: 100%"><figcaption><code>rock.png</code> · stages 4 + flash 4 · <a href="assets/sprites/rock.json" target="_blank">json</a></figcaption></figure>
+      <figure><img src="assets/sprites/fx.png" alt="효과 시트" style="width: 50%"><figcaption><code>fx.png</code> · chips, sparks, dust, shards, nugget, ring, mote, grit · <a href="assets/sprites/fx.json" target="_blank">json</a></figcaption></figure>
+      <figure><img src="assets/sprites/bg.png" alt="배경 시트" style="width: 100%"><figcaption><code>bg.png</code> · cave 1장 · <a href="assets/sprites/bg.json" target="_blank">json</a></figcaption></figure>
+    </div>
+  </main>
+  <pre id="err" hidden></pre>
+  <script>
+    const showError = (msg) => { const el = document.getElementById('err'); el.hidden = false; el.textContent = '에러: ' + msg; };
+    addEventListener('error', (e) => showError(e.message || String(e.error)));
+    addEventListener('unhandledrejection', (e) => showError(e.reason?.message ?? String(e.reason)));
+  </script>
+  <script type="module" src="js/gallery/home.js"></script>
+</body>
+</html>

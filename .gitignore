@@ -1,0 +1,12 @@
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# GitHub에 올리지 않음
+.claude/
+test1/
+test2/

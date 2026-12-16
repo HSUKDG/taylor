@@ -1,0 +1,210 @@
+{
+  "frames": {
+    "rock_stage_00": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_stage_01": {
+      "frame": {
+        "x": 50,
+        "y": 2,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_stage_02": {
+      "frame": {
+        "x": 98,
+        "y": 2,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_stage_03": {
+      "frame": {
+        "x": 146,
+        "y": 2,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_flash_00": {
+      "frame": {
+        "x": 2,
+        "y": 40,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_flash_01": {
+      "frame": {
+        "x": 50,
+        "y": 40,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_flash_02": {
+      "frame": {
+        "x": 98,
+        "y": 40,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    },
+    "rock_flash_03": {
+      "frame": {
+        "x": 146,
+        "y": 40,
+        "w": 44,
+        "h": 34
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 34
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 34
+      }
+    }
+  },
+  "animations": {
+    "stages": [
+      "rock_stage_00",
+      "rock_stage_01",
+      "rock_stage_02",
+      "rock_stage_03"
+    ],
+    "flash": [
+      "rock_flash_00",
+      "rock_flash_01",
+      "rock_flash_02",
+      "rock_flash_03"
+    ]
+  },
+  "meta": {
+    "app": "tools/gen-sprites.mjs",
+    "image": "rock.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 192,
+      "h": 76
+    },
+    "scale": 1,
+    "pivot": {
+      "x": 0,
+      "y": 32
+    },
+    "contact": {
+      "x": 7,
+      "y": 25
+    },
+    "offsetFromMinerPivot": {
+      "x": 26,
+      "y": 0
+    },
+    "stages": [
+      "intact",
+      "crack1",
+      "crack2",
+      "rubble"
+    ],
+    "center": {
+      "x": 22,
+      "y": 22
+    }
+  }
+}

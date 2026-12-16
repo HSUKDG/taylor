@@ -1,0 +1,45 @@
+{
+  "frames": {
+    "bg_cave_00": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 320,
+        "h": 180
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 180
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 180
+      }
+    }
+  },
+  "animations": {
+    "cave": [
+      "bg_cave_00"
+    ]
+  },
+  "meta": {
+    "app": "tools/gen-sprites.mjs",
+    "image": "bg.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 324,
+      "h": 184
+    },
+    "scale": 1,
+    "groundY": 150,
+    "lantern": {
+      "x": 248,
+      "y": 44
+    },
+    "ceilingY": 28
+  }
+}
